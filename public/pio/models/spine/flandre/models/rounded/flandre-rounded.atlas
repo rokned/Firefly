@@ -1,0 +1,10 @@
+flandre-rounded.png
+size: 1156, 756
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+stand
+  bounds: 4, 4, 535, 745
+sit_front
+  bounds: 543, 4, 606, 745

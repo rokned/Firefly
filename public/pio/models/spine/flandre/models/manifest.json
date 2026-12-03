@@ -1,0 +1,178 @@
+{
+  "version": "4.2",
+  "expressions": {
+    "blink": "眨眼",
+    "happy": "开心",
+    "wink": "俏皮眨眼"
+  },
+  "models": [
+    {
+      "id": "a",
+      "label": "A 经典",
+      "model": "classic/flandre-classic.json",
+      "defaultPose": "stand",
+      "poses": [
+        {
+          "id": "stand",
+          "label": "站姿",
+          "source": "A-classic.png",
+          "idle": "stand_idle",
+          "expressions": {
+            "blink": "stand_blink",
+            "happy": "stand_happy",
+            "wink": "stand_wink"
+          }
+        },
+        {
+          "id": "sit_front",
+          "label": "正坐",
+          "source": "A-D-pose.png",
+          "idle": "sit_front_idle",
+          "expressions": {
+            "blink": "sit_front_blink",
+            "happy": "sit_front_happy",
+            "wink": "sit_front_wink"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "from": "stand",
+          "to": "sit_front",
+          "animation": "stand_to_sit_front"
+        },
+        {
+          "from": "sit_front",
+          "to": "stand",
+          "animation": "sit_front_to_stand"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "label": "B 圆润",
+      "model": "rounded/flandre-rounded.json",
+      "defaultPose": "stand",
+      "poses": [
+        {
+          "id": "stand",
+          "label": "站姿",
+          "source": "B-chibi.png",
+          "idle": "stand_idle",
+          "expressions": {
+            "blink": "stand_blink",
+            "happy": "stand_happy",
+            "wink": "stand_wink"
+          }
+        },
+        {
+          "id": "sit_front",
+          "label": "正坐",
+          "source": "B-D-pose.png",
+          "idle": "sit_front_idle",
+          "expressions": {
+            "blink": "sit_front_blink",
+            "happy": "sit_front_happy",
+            "wink": "sit_front_wink"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "from": "stand",
+          "to": "sit_front",
+          "animation": "stand_to_sit_front"
+        },
+        {
+          "from": "sit_front",
+          "to": "stand",
+          "animation": "sit_front_to_stand"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "label": "C 哥特",
+      "model": "gothic/flandre-gothic.json",
+      "defaultPose": "stand",
+      "poses": [
+        {
+          "id": "stand",
+          "label": "站姿",
+          "source": "C-gothic.png",
+          "idle": "stand_idle",
+          "expressions": {
+            "blink": "stand_blink",
+            "happy": "stand_happy",
+            "wink": "stand_wink"
+          }
+        },
+        {
+          "id": "sit_front",
+          "label": "正坐",
+          "source": "C-D-pose.png",
+          "idle": "sit_front_idle",
+          "expressions": {
+            "blink": "sit_front_blink",
+            "happy": "sit_front_happy",
+            "wink": "sit_front_wink"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "from": "stand",
+          "to": "sit_front",
+          "animation": "stand_to_sit_front"
+        },
+        {
+          "from": "sit_front",
+          "to": "stand",
+          "animation": "sit_front_to_stand"
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "label": "绘本原版",
+      "model": "storybook/flandre-storybook.json",
+      "defaultPose": "stand",
+      "poses": [
+        {
+          "id": "stand",
+          "label": "站姿",
+          "source": "F-standing.png",
+          "idle": "stand_idle",
+          "expressions": {
+            "blink": "stand_blink",
+            "happy": "stand_happy",
+            "wink": "stand_wink"
+          }
+        },
+        {
+          "id": "sit_side",
+          "label": "侧坐",
+          "source": "F-storybook.png",
+          "idle": "sit_side_idle",
+          "expressions": {
+            "blink": "sit_side_blink",
+            "happy": "sit_side_happy",
+            "wink": "sit_side_wink"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "from": "stand",
+          "to": "sit_side",
+          "animation": "stand_to_sit_side"
+        },
+        {
+          "from": "sit_side",
+          "to": "stand",
+          "animation": "sit_side_to_stand"
+        }
+      ]
+    }
+  ]
+}

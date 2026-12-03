@@ -1,21 +1,101 @@
-import type { Live2DWidgetConfig, SpineModelConfig } from "../types/pioConfig";
+import type {
+	Live2DWidgetConfig,
+	SpineModelConfig,
+	SpinePoseConfig,
+} from "../types/pioConfig";
+
+const standing: SpinePoseConfig = {
+	id: "stand",
+	label: "站姿",
+	idle: "stand_idle",
+	expressions: ["stand_blink", "stand_happy", "stand_wink"],
+};
+const frontSeated: SpinePoseConfig = {
+	id: "sit_front",
+	label: "正面坐姿",
+	idle: "sit_front_idle",
+	expressions: ["sit_front_blink", "sit_front_happy", "sit_front_wink"],
+};
+const sideSeated: SpinePoseConfig = {
+	id: "sit_side",
+	label: "侧坐",
+	idle: "sit_side_idle",
+	expressions: ["sit_side_blink", "sit_side_happy", "sit_side_wink"],
+};
+
+// 使用相同动作名称的模型可复用这些配置，其他模型可直接填写自己的 poses 和 transitions。
+const standingAndFront = {
+	poses: [standing, frontSeated],
+	transitions: [
+		{ from: "stand", to: "sit_front", animation: "stand_to_sit_front" },
+		{ from: "sit_front", to: "stand", animation: "sit_front_to_stand" },
+	],
+};
+const standingAndSide = {
+	poses: [standing, sideSeated],
+	transitions: [
+		{ from: "stand", to: "sit_side", animation: "stand_to_sit_side" },
+		{ from: "sit_side", to: "stand", animation: "sit_side_to_stand" },
+	],
+};
+const flandreAssets = "/pio/models/spine/flandre/models";
 
 // Spine 看板娘配置
 export const spineModelConfig: SpineModelConfig = {
 	// Spine 看板娘开关
-	enable: false,
+	enable: true,
 
 	// Spine模型配置
+	// model: {
+	// 	id: "firefly",
+	// 	label: "流萤",
+	// 	// Spine模型文件路径
+	// 	path: "/pio/models/spine/firefly/firefly.json",
+	// 	clickPlaybackMs: 2000,
+	// 	// 模型缩放比例
+	// 	scale: 1.0,
+	// 	// X轴偏移
+	// 	x: 0,
+	// 	// Y轴偏移
+	// 	y: 0,
+	// },
 	model: {
-		// Spine模型文件路径
-		path: "/pio/models/spine/firefly/1310.json",
-		// 模型缩放比例
-		scale: 1.0,
-		// X轴偏移
-		x: 0,
-		// Y轴偏移
-		y: 0,
+		id: "c",
+		label: "哥特版",
+		group: "芙兰朵露",
+		path: `${flandreAssets}/gothic/flandre-gothic.json`,
+		viewport: { x: -375, y: -22, width: 765, height: 968 },
+		...standingAndFront,
 	},
+
+	// 新增模型时在 models 中填写 id、label 和 path，姿势与动作可逐个模型设置。
+	defaultModelId: "c",
+	models: [
+		{
+			id: "a",
+			label: "经典版",
+			group: "芙兰朵露",
+			path: `${flandreAssets}/classic/flandre-classic.json`,
+			viewport: { x: -371, y: -22, width: 763, height: 968 },
+			...standingAndFront,
+		},
+		{
+			id: "b",
+			label: "圆润版",
+			group: "芙兰朵露",
+			path: `${flandreAssets}/rounded/flandre-rounded.json`,
+			viewport: { x: -347, y: -22, width: 699, height: 968 },
+			...standingAndFront,
+		},
+		{
+			id: "f",
+			label: "绘本版",
+			group: "芙兰朵露",
+			path: `${flandreAssets}/storybook/flandre-storybook.json`,
+			viewport: { x: -315, y: -22, width: 637, height: 968 },
+			...standingAndSide,
+		},
+	],
 
 	// 位置配置
 	position: {

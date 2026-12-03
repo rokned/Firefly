@@ -1,0 +1,10 @@
+flandre-classic.png
+size: 1272, 756
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+stand
+  bounds: 4, 4, 594, 745
+sit_front
+  bounds: 602, 4, 666, 745

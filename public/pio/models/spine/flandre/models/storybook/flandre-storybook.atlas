@@ -1,0 +1,10 @@
+flandre-storybook.png
+size: 1100, 756
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+pma: false
+stand
+  bounds: 4, 4, 481, 745
+sit_side
+  bounds: 489, 4, 607, 745

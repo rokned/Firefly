@@ -1,12 +1,41 @@
+export type SpinePoseConfig = {
+	id: string;
+	label: string;
+	idle: string;
+	expressions?: string[];
+};
+
+export type SpineModelAssetConfig = {
+	id?: string;
+	label?: string;
+	group?: string;
+	path: string;
+	atlasPath?: string;
+	scale?: number;
+	x?: number;
+	y?: number;
+	viewport?: { x: number; y: number; width: number; height: number };
+	viewportAnimation?: string;
+	defaultPose?: string;
+	poses?: SpinePoseConfig[];
+	transitions?: { from: string; to: string; animation: string }[];
+	idleAnimations?: string[];
+	clickAnimations?: string[];
+	clickMessages?: string[];
+	clickPlaybackMs?: number;
+};
+
+export type SpineModelOption = SpineModelAssetConfig & {
+	id: string;
+	label: string;
+};
+
 // Spine 看板娘配置
 export type SpineModelConfig = {
 	enable: boolean; // 是否启用 Spine 看板娘
-	model: {
-		path: string; // 模型文件路径 (.json)
-		scale?: number; // 模型缩放比例，默认1.0
-		x?: number; // X轴偏移，默认0
-		y?: number; // Y轴偏移，默认0
-	};
+	model: SpineModelAssetConfig; // 基础模型，保留单模型配置方式
+	models?: SpineModelOption[]; // 加入页面选择菜单的其他模型
+	defaultModelId?: string; // 首次打开时选择的模型，默认为基础模型
 	position: {
 		corner: "bottom-left" | "bottom-right" | "top-left" | "top-right"; // 显示位置
 		offsetX?: number; // 水平偏移量，默认20px
