@@ -2,14 +2,14 @@
 slug: MCP-Protocol
 title: MCP协议
 description: MCP 协议全解读：Legacy（2025-11-25）与 Modern（2026-07-28）的架构、功能与 Java/Python 代码案例
-published: 2026-11-27
-updated: 2026-11-27
+published: 2026-11-29
+updated: 2026-11-29
 tags:
   - MCP
   - AI
   - Agent
 category: MCP
-draft: true
+draft: false
 ---
 
 # 概述
