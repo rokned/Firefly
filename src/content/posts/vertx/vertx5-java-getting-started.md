@@ -12,6 +12,7 @@ tags:
 category: Java
 draft: false
 series: vertx
+seriesOrder: 1
 ---
 
 在 Vert.x 里，如果库存查询需要等一秒，发起查询的 HTTP Handler 可以先结束这次执行，让线程去处理其他请求。库存结果准备好后，Vert.x 再调度回调写回响应。本教程面向熟悉 Java 和 Maven、第一次接触 Vert.x 的开发者，从一个最小 HTTP 服务开始，用五个可独立运行的例子观察这套执行模型。[Vert.x Core 5.2.3 官方文档](https://vertx.io/docs/5.2.3/vertx-core/java/)
