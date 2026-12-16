@@ -51,7 +51,7 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	local: {
 		playlist: [
 			{
-				name: "使一颗心免于哀伤",
+				name: "时光卷轴",
 				artist: "封茗囧菌 / 双笙",
 				url: "/assets/music/时光卷轴.mp3",
 				cover: "/assets/music/cover/1.webp",
